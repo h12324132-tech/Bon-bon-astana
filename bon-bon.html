@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Bon — европейская кофейня-кондитерская в Астане</title>
+<meta name="description" content="Bon Bon Astana: авторский кофе, свежая выпечка, торты на заказ и VIP-кабины в ЖК «Нурсая». Душа Европы в столице с 2009 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --espresso:#18110D; --cream:#FAF6F0; --caramel:#C58345; --pistachio:#4F6D4A; --white:#fff;
+  --ink-soft:rgba(24,17,13,.66); --line:rgba(24,17,13,.1);
+  --shadow:0 18px 50px -18px rgba(24,17,13,.22); --shadow-lg:0 30px 70px -24px rgba(24,17,13,.35);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--espresso);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--caramel)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--caramel)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,66px);margin:16px 0 18px}
+h2 em,h1 em{font-style:italic;color:var(--caramel);font-weight:500}
+.lead{max-width:560px;color:var(--ink-soft);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;transition:transform .3s,box-shadow .3s,background .3s,color .3s}
+.btn-primary{background:var(--espresso);color:var(--cream);box-shadow:0 14px 30px -12px rgba(24,17,13,.6)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--caramel);box-shadow:0 18px 34px -12px rgba(197,131,69,.7)}
+.btn-ghost{border:1px solid rgba(24,17,13,.28)}
+.btn-ghost:hover{background:var(--espresso);color:var(--cream);transform:translateY(-3px)}
+.btn-gold{background:var(--caramel);color:#fff}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(197,131,69,.7)}
+.btn-wa{background:var(--pistachio);color:#fff}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(79,109,74,.7)}
+.btn-block{width:100%}
+.reveal{opacity:0;transform:translateY(40px)}
+.no-gsap .reveal{opacity:1;transform:none}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:18px 0}
+header.scrolled{background:rgba(250,246,240,.72);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 1px 0 var(--line);padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--serif);font-size:26px;letter-spacing:.14em;font-weight:700}
+.logo span{font-size:9px;letter-spacing:.32em;color:var(--caramel);font-weight:700;margin-top:4px}
+.menu-links{display:flex;gap:30px;font-size:14px;font-weight:600}
+.menu-links a{position:relative;padding:6px 0}
+.menu-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--caramel);transition:width .35s}
+.menu-links a:hover::after{width:100%}
+.tools{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(24,17,13,.07);font-size:12px;font-weight:700}
+.seg button{padding:7px 13px;border-radius:999px;transition:.3s;letter-spacing:.04em}
+.seg button.on{background:var(--espresso);color:var(--cream)}
+.cart-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:var(--espresso);color:var(--cream);font-weight:700;font-size:13px;position:relative;transition:.3s}
+.cart-btn:hover{background:var(--caramel)}
+.cart-btn .cnt{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;border-radius:50%;background:var(--caramel);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.cart-btn .cnt:empty,.cart-btn .cnt[data-n="0"]{display:none}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:rgba(24,17,13,.07);place-items:center}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;padding:140px 0 80px;display:flex;align-items:center;background:
+ radial-gradient(900px 600px at 85% 30%,rgba(197,131,69,.2),transparent 60%),
+ radial-gradient(600px 500px at 0% 100%,rgba(79,109,74,.12),transparent 60%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(197,131,69,.5);background:rgba(197,131,69,.1);color:#9a5e25;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,6.2vw,92px);margin:26px 0 24px}
+.hero p.sub{font-size:18px;color:var(--ink-soft);max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 44px}
+.hero-stats{display:flex;gap:40px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stats b{font-family:var(--serif);font-size:44px;display:block;line-height:1}
+.hero-stats span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.stage{position:relative;height:min(640px,72vh);min-height:460px}
+.stage-glow{position:absolute;inset:6% 4%;border-radius:40px;background:
+ radial-gradient(circle at 50% 45%,rgba(197,131,69,.55),rgba(197,131,69,.08) 60%,transparent 72%);filter:blur(30px)}
+.showcase{position:absolute;inset:0;perspective:1200px}
+.frame{position:absolute;inset:0;padding:9px;border-radius:44px;background:linear-gradient(145deg,#e9c48f 0%,#C58345 38%,#f3d9ae 62%,#a8692c 100%);box-shadow:0 40px 80px -28px rgba(24,17,13,.55),0 12px 30px -12px rgba(197,131,69,.5);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .4s;will-change:transform}
+.frame:hover{box-shadow:0 50px 90px -26px rgba(24,17,13,.6),0 16px 40px -12px rgba(197,131,69,.6)}
+.photo{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:linear-gradient(135deg,#e9dccb,#c9a676)}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.frame:hover .photo img{transform:scale(1.1)}
+.photo-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(24,17,13,.38),transparent 45%),linear-gradient(to bottom,rgba(24,17,13,.12),transparent 30%);pointer-events:none}
+.glass{position:absolute;z-index:5;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 40px -18px rgba(24,17,13,.35);display:flex;align-items:center;gap:14px;will-change:transform}
+.glass .gi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--espresso);color:var(--cream)}
+.glass small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.glass strong{font-size:14px}
+.glass.g1{left:-30px;bottom:7%}
+.glass.g2{right:-24px;top:6%}
+.glass.g2 .gi{background:var(--caramel)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--espresso);color:var(--cream);padding:20px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-flex;gap:50px;animation:mq 38s linear infinite;font-family:var(--serif);font-style:italic;font-size:28px}
+.marquee span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--caramel);margin-left:50px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- MENU ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.tab{padding:12px 22px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;background:var(--white);transition:.3s}
+.tab:hover{border-color:var(--caramel)}
+.tab.on{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;perspective:1400px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s;will-change:transform;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card .ph{position:relative;aspect-ratio:4/3.2;overflow:hidden;background:linear-gradient(135deg,#e9dccb,#d7bf9f)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.12)}
+.tag{position:absolute;top:14px;left:14px;padding:7px 13px;border-radius:999px;background:rgba(250,246,240,.9);backdrop-filter:blur(8px);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;transform:translateZ(40px)}
+.tag.green{background:rgba(79,109,74,.92);color:#fff}
+.tag.gold{background:rgba(197,131,69,.95);color:#fff}
+.card .bd{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1;transform:translateZ(24px)}
+.card h3{font-size:25px;line-height:1.1}
+.card .meta{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--caramel);text-transform:uppercase}
+.card .desc{font-size:13.5px;color:var(--ink-soft);flex:1}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;min-height:46px}
+.price{font-weight:800;font-size:19px;white-space:nowrap}
+.price s{display:block;font-size:12px;font-weight:600;color:var(--ink-soft)}
+.add{padding:12px 18px;border-radius:999px;background:var(--cream);font-weight:700;font-size:13px;border:1px solid var(--line);transition:.3s}
+.add:hover{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.qty{display:inline-flex;align-items:center;gap:4px;background:var(--espresso);color:var(--cream);border-radius:999px;padding:4px}
+.qty button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--cream);transition:.25s}
+.qty button:hover{background:var(--caramel)}
+.qty span{min-width:26px;text-align:center;font-weight:800;font-size:14px}
+
+/* ---------- BUILDERS ---------- */
+.dark{background:var(--espresso);color:var(--cream)}
+.dark .lead{color:rgba(250,246,240,.65)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.panel{background:var(--white);color:var(--espresso);border-radius:28px;padding:36px;box-shadow:var(--shadow-lg)}
+.field{margin-bottom:22px}
+.field>label,.lbl{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--ink-soft);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:11px 18px;border-radius:14px;border:1px solid var(--line);font-size:14px;font-weight:600;background:var(--cream);transition:.25s}
+.chip:hover{border-color:var(--caramel)}
+.chip.on{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+input[type=text],input[type=tel],input[type=date],input[type=time],select{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--cream);outline:none;transition:.25s;font-size:15px}
+input:focus,select:focus{border-color:var(--caramel);box-shadow:0 0 0 4px rgba(197,131,69,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.total{display:flex;justify-content:space-between;align-items:end;padding:22px 0;border-top:1px dashed var(--line);margin-top:6px}
+.total small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:800}
+.total b{font-family:var(--serif);font-size:46px;line-height:1;color:var(--caramel)}
+.build-side h2{margin-top:16px}
+.facts{list-style:none;margin-top:30px;display:grid;gap:16px}
+.facts li{display:flex;gap:14px;align-items:flex-start;color:rgba(250,246,240,.78);font-size:15px}
+.facts .ico{color:var(--caramel);margin-top:3px;width:22px;height:22px}
+.light-sec{background:#F3EBDF}
+
+/* ---------- PROMO ---------- */
+.promo{background:linear-gradient(120deg,var(--pistachio),#3b5538);color:#fff;border-radius:36px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.promo::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(197,131,69,.5),transparent 70%)}
+.promo h2{color:#fff}
+.promo h2 em{color:#f0c58f}
+.tiers{display:grid;gap:12px;margin-top:24px}
+.tier{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.tier b{font-family:var(--serif);font-size:38px;line-height:1;min-width:92px;color:#f0c58f}
+.tier.active{background:rgba(255,255,255,.22);border-color:#f0c58f}
+.timer{position:relative;z-index:2;background:rgba(24,17,13,.35);backdrop-filter:blur(10px);border-radius:28px;padding:32px;text-align:center}
+.timer small{letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.8}
+.clock{display:flex;justify-content:center;gap:12px;margin:20px 0 10px}
+.clock div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 6px;min-width:76px}
+.clock b{font-family:var(--serif);font-size:48px;line-height:1;display:block}
+.clock span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+
+/* ---------- VIP ---------- */
+.vip-img{position:relative;border-radius:32px;overflow:hidden;min-height:540px;background:linear-gradient(135deg,#d9c3a3,#b98d5c);box-shadow:var(--shadow-lg)}
+.vip-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vip-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,17,13,.75),transparent 55%)}
+.vip-cap{position:absolute;left:30px;right:30px;bottom:28px;z-index:2;color:#fff}
+.vip-cap h3{font-size:36px;margin-bottom:6px}
+.vip-cap p{opacity:.85;font-size:14px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--espresso);color:var(--cream);padding:90px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:50px}
+footer h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:18px}
+footer p,footer li{color:rgba(250,246,240,.72);font-size:15px;list-style:none;margin-bottom:8px}
+.fbig{font-family:var(--serif);font-size:54px;line-height:1;margin-bottom:16px}
+.fbig em{color:var(--caramel)}
+.frow{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:rgba(250,246,240,.78)}
+.frow .ico{color:var(--caramel);margin-top:3px}
+.copy{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(250,246,240,.45);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- GIFT ---------- */
+.gift{position:fixed;left:20px;bottom:20px;z-index:40;width:min(330px,calc(100vw - 40px));background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:18px 18px 18px 18px;box-shadow:var(--shadow-lg);transition:transform .5s,opacity .5s}
+.gift.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+.gift .gh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.gift .gi{width:42px;height:42px;border-radius:14px;background:var(--caramel);color:#fff;display:grid;place-items:center;flex:none}
+.gift b{font-size:13px;display:block;line-height:1.3}
+.gift p{font-size:12.5px;color:var(--ink-soft);margin-bottom:12px}
+.gift .x{position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;opacity:.5}
+.gift .x:hover{opacity:1}
+.gift .btn{padding:12px 18px;font-size:13px}
+
+/* ---------- DRAWER ---------- */
+.veil{position:fixed;inset:0;background:rgba(24,17,13,.5);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:.4s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(470px,100%);background:var(--cream);z-index:100;transform:translateX(104%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px -20px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:32px}
+.dh button{width:42px;height:42px;border-radius:50%;background:rgba(24,17,13,.07);display:grid;place-items:center}
+.db{flex:1;overflow:auto;padding:22px 28px}
+.empty{text-align:center;color:var(--ink-soft);padding:60px 10px;font-family:var(--serif);font-size:26px;font-style:italic}
+.li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:62px;height:62px;border-radius:14px;object-fit:cover;background:#e5d5be;flex:none}
+.li .ig{width:62px;height:62px;border-radius:14px;background:var(--caramel);color:#fff;display:grid;place-items:center;flex:none}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-size:14px;line-height:1.25}
+.li .t span{font-size:13px;color:var(--ink-soft)}
+.li .qty{transform:scale(.85);transform-origin:right}
+.df{padding:22px 28px 28px;border-top:1px solid var(--line);background:var(--white);display:grid;gap:14px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.sw small{display:block;font-weight:500;color:var(--ink-soft);font-size:12px}
+.tog{width:52px;height:30px;border-radius:999px;background:rgba(24,17,13,.18);position:relative;transition:.3s;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tog.on{background:var(--pistachio)}
+.tog.on::after{transform:translateX(22px)}
+.sum{display:grid;gap:6px;font-size:14px}
+.sum div{display:flex;justify-content:space-between}
+.sum .g{color:var(--pistachio);font-weight:700}
+.sum .big{font-size:22px;font-weight:800;padding-top:8px;border-top:1px dashed var(--line);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--espresso);color:var(--cream);padding:14px 24px;border-radius:999px;font-size:14px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.4s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .menu-links{display:none}
+  .burger{display:grid}
+  .hero-grid,.two,.promo,.fgrid{grid-template-columns:1fr}
+  .stage{height:520px}
+  .glass.g1{left:8px}.glass.g2{right:8px}
+  .promo{padding:40px 26px}
+  section{padding:80px 0}
+}
+@media(max-width:640px){
+  .hide-m{display:none}
+  .tools{gap:6px}
+  .panel{padding:24px 20px}
+  .row2{grid-template-columns:1fr}
+  .hero-stats{gap:22px}
+  .hero-stats b{font-size:34px}
+  .clock div{min-width:62px}.clock b{font-size:36px}
+  .gift{left:12px;bottom:12px}
+  .stage{height:440px;min-height:0}
+  .glass{padding:12px 14px}
+  .tier b{font-size:30px;min-width:74px}
+}
+.mnav{position:fixed;inset:0;background:var(--cream);z-index:80;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;font-family:var(--serif);font-size:42px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mnav.on{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG SPRITE: тонкие линейные иконки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-bean" viewBox="0 0 24 24"><path d="M12 3c4.5 0 8 3.6 8 8.5S16.5 21 12 21 4 16.4 4 11.5 7.5 3 12 3Z"/><path d="M12 3c-3 3-3 6 0 9s3 6 0 9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.5 8 8 12 8Zm0 0s1.5-4.500 4-3.500S16 8 12 8Z"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7Z"/><path d="M4 15c2 1.500 3 1.500 4 0s2.500-1.500 4 0 3 1.500 4 0 2-1.500 4 0M12 11V7M12 7c-1.200-1-1.200-2.500 0-3.500 1.200 1 1.200 2.500 0 3.500Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-3.500 3-6 6.500-6s6.500 2.500 6.500 6M16 4.500a3.500 3.500 0 0 1 0 7M18 14c2 .8 3.500 2.700 3.500 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 10-10"/></symbol>
+  </defs>
+</svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>BON BON</b><span>ASTANA • 2009</span></a>
+    <nav class="menu-links">
+      <a href="#menu" data-i18n="nav_menu">Меню</a>
+      <a href="#cakes" data-i18n="nav_cakes">Торты на заказ</a>
+      <a href="#coffee-break" data-i18n="nav_cb">Кофе-брейки</a>
+      <a href="#vip" data-i18n="nav_vip">VIP-кабины</a>
+    </nav>
+    <div class="tools">
+      <div class="seg hide-m" id="modeSeg" title="Mode">
+        <button class="on" data-mode="delivery" data-i18n="mode_delivery">Доставка</button>
+        <button data-mode="hall" data-i18n="mode_hall">В зале (QR)</button>
+      </div>
+      <div class="seg" id="langSeg">
+        <button class="on" data-lang="ru">RU</button>
+        <button data-lang="kz">KZ</button>
+      </div>
+      <button class="cart-btn" id="openCart" aria-label="Cart">
+        <svg class="ico"><use href="#i-bag"/></svg>
+        <span class="hide-m" data-i18n="cart">Корзина</span>
+        <span id="headSum">0 ₸</span>
+        <span class="cnt" id="headCnt" data-n="0"></span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a href="#menu" data-i18n="nav_menu">Меню</a>
+  <a href="#cakes" data-i18n="nav_cakes">Торты на заказ</a>
+  <a href="#coffee-break" data-i18n="nav_cb">Кофе-брейки</a>
+  <a href="#vip" data-i18n="nav_vip">VIP-кабины</a>
+  <div class="seg" id="modeSegM" style="font-family:var(--sans);font-size:14px">
+    <button class="on" data-mode="delivery" data-i18n="mode_delivery">Доставка</button>
+    <button data-mode="hall" data-i18n="mode_hall">В зале (QR)</button>
+  </div>
+</div>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge hero-a"><svg class="ico"><use href="#i-bean"/></svg><span data-i18n="badge">С 2009 года в Астане • Итальянское зерно из Триеста</span></div>
+      <h1 class="hero-a" data-i18n-html="h1">Авторский кофе и кондитерская, <em>в которую влюбляются</em> с первого глотка</h1>
+      <p class="sub hero-a" data-i18n="sub">15+ лет европейских традиций, свежая выпечка с 08:00 и уютные VIP-кабины в ЖК «Нурсая»</p>
+      <div class="hero-cta hero-a">
+        <a href="#menu" class="btn btn-primary"><span data-i18n="cta_menu">Открыть меню</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#vip" class="btn btn-ghost" data-i18n="cta_vip">Забронировать VIP-кабину</a>
+      </div>
+      <div class="hero-stats hero-a">
+        <div><b>2009</b><span data-i18n="st1">основана</span></div>
+        <div><b>4.9</b><span data-i18n="st2">рейтинг гостей</span></div>
+        <div><b>08:00</b><span data-i18n="st3">свежая выпечка</span></div>
+      </div>
+    </div>
+
+    <div class="stage hero-a" id="stage">
+      <div class="stage-glow"></div>
+      <div class="showcase" id="showcase">
+        <div class="frame">
+          <div class="photo">
+            <img id="heroPhoto" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85" alt="Латте-арт и круассан в Bon Bon" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=85'}else{this.style.display='none'}">
+            <div class="photo-shade"></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass g1" data-depth="26">
+        <div class="gi"><svg class="ico"><use href="#i-bean"/></svg></div>
+        <div><small data-i18n="g1s">Обжарка</small><strong>Antica Tostatura Triestina</strong></div>
+      </div>
+      <div class="glass g2" data-depth="-20">
+        <div class="gi"><svg class="ico"><use href="#i-star"/></svg></div>
+        <div><small data-i18n="g2s">Рейтинг</small><strong>4.9 ★ • ЖК Нурсая</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint hide-m">SCROLL</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Caffè di Trieste</span><span>Pasticceria</span><span>Napoleon 2009</span><span>Pistachio</span><span>Crème brûlée</span><span>Espresso</span><span>Caffè di Trieste</span><span>Pasticceria</span><span>Napoleon 2009</span><span>Pistachio</span><span>Crème brûlée</span><span>Espresso</span>
+</div></div>
+
+<!-- ================= MENU ================= -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow" data-i18n="menu_eb">Меню</span>
+        <h2 data-i18n-html="menu_h">Вкус, который <em>запоминается</em></h2>
+        <p class="lead" data-i18n="menu_p">Зерно из Триеста, домашние рецепты и десерты, которые мы готовим каждое утро с 2009 года.</p>
+      </div>
+    </div>
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CAKE BUILDER ================= -->
+<section id="cakes" class="dark">
+  <div class="wrap two">
+    <div class="build-side reveal">
+      <span class="eyebrow" data-i18n="cake_eb">Торты на заказ</span>
+      <h2 data-i18n-html="cake_h">Соберите торт <em>вашей мечты</em></h2>
+      <p class="lead" data-i18n="cake_p">Выберите начинку, вес и надпись. Шеф-кондитер приготовит торт к нужной дате и украсит вручную.</p>
+      <ul class="facts">
+        <li><svg class="ico"><use href="#i-leaf"/></svg><span data-i18n="cf1">Только натуральные сливки, масло и бельгийский шоколад</span></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><span data-i18n="cf2">Заказ принимаем минимум за 48 часов до события</span></li>
+        <li><svg class="ico"><use href="#i-cake"/></svg><span data-i18n="cf3">Надпись и декор по вашему желанию</span></li>
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <div class="field"><span class="lbl" data-i18n="c_fill">Начинка</span><div class="chips" id="fillChips"></div></div>
+      <div class="field"><span class="lbl" data-i18n="c_w">Вес</span><div class="chips" id="wChips"></div></div>
+      <div class="row2">
+        <div class="field"><label for="cakeText" data-i18n="c_text">Надпись на торте</label><input type="text" id="cakeText" maxlength="40" data-i18n-ph="c_text_ph" placeholder="С днём рождения, Айгуль!"></div>
+        <div class="field"><label for="cakeDate" data-i18n="c_date">Дата</label><input type="date" id="cakeDate"></div>
+      </div>
+      <div class="total"><div><small data-i18n="c_total">Стоимость</small></div><b id="cakePrice">0 ₸</b></div>
+      <button class="btn btn-wa btn-block" id="cakeWa"><span data-i18n="c_btn">Заказать торт в WhatsApp</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COFFEE BREAK ================= -->
+<section id="coffee-break" class="light-sec">
+  <div class="wrap two">
+    <div class="panel reveal" style="order:1">
+      <div class="field"><span class="lbl" data-i18n="cb_guests">Количество гостей</span><div class="chips" id="gChips"></div></div>
+      <div class="field"><span class="lbl" data-i18n="cb_set">Набор</span><div class="chips" id="sChips"></div></div>
+      <div class="total"><div><small data-i18n="cb_est">Смета</small><div id="cbNote" style="font-size:13px;color:var(--ink-soft);margin-top:4px"></div></div><b id="cbPrice">0 ₸</b></div>
+      <button class="btn btn-wa btn-block" id="cbWa"><span data-i18n="cb_btn">Запросить счёт в WhatsApp</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="reveal" style="order:2">
+      <span class="eyebrow" data-i18n="cb_eb">Кофе-брейки</span>
+      <h2 data-i18n-html="cb_h">Кофе-брейки <em>для вашего офиса</em></h2>
+      <p class="lead" data-i18n="cb_p">Доставим и накроем стол к началу встречи: свежий кофе, чай, выпечка и десерты в красивой подаче.</p>
+      <ul class="facts" style="margin-top:30px">
+        <li style="color:var(--espresso)"><svg class="ico"><use href="#i-users"/></svg><span data-i18n="cbf1">От 10 до 50+ гостей, конференции и переговоры</span></li>
+        <li style="color:var(--espresso)"><svg class="ico"><use href="#i-clock"/></svg><span data-i18n="cbf2">Доставка и сервировка по Астане вовремя</span></li>
+        <li style="color:var(--espresso)"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cbf3">Безналичный расчёт и закрывающие документы</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMO ================= -->
+<section style="padding-top:60px">
+  <div class="wrap">
+    <div class="promo reveal">
+      <div style="position:relative;z-index:2">
+        <span class="eyebrow" style="color:#f0c58f"><span data-i18n="pr_eb">Акция</span></span>
+        <h2 data-i18n-html="pr_h">Сладкие вечера <em>в Bon Bon</em></h2>
+        <div class="tiers">
+          <div class="tier" id="t30"><b>-30%</b><span data-i18n="pr_t30">на все десерты после 18:00</span></div>
+          <div class="tier" id="t40"><b>-40%</b><span data-i18n="pr_t40">на все десерты после 20:00</span></div>
+        </div>
+      </div>
+      <div class="timer">
+        <small id="timerLbl">До начала акции</small>
+        <div class="clock"><div><b id="tH">00</b><span data-i18n="hrs">часов</span></div><div><b id="tM">00</b><span data-i18n="min">минут</span></div><div><b id="tS">00</b><span data-i18n="sec">секунд</span></div></div>
+        <a href="#menu" class="btn btn-gold" style="margin-top:12px" data-i18n="pr_btn" data-tabjump="dessert">Выбрать десерты</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIP BOOKING ================= -->
+<section id="vip">
+  <div class="wrap two" style="align-items:stretch">
+    <div class="vip-img reveal">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1200&q=80" alt="Bon Bon interior" loading="lazy" onerror="this.remove()">
+      <div class="vip-cap"><h3 data-i18n="vip_cap">VIP-кабины для особых встреч</h3><p data-i18n="vip_cap_p">Приватность, мягкий свет и отдельное обслуживание — на 4–8 гостей</p></div>
+    </div>
+    <div class="panel reveal" style="box-shadow:var(--shadow)">
+      <span class="eyebrow" data-i18n="vip_eb">Бронирование</span>
+      <h2 style="font-size:clamp(34px,4vw,52px)" data-i18n-html="vip_h">Забронируйте <em>свой стол</em></h2>
+      <div class="field" style="margin-top:26px"><label for="bkZone" data-i18n="b_zone">Зона</label>
+        <select id="bkZone"><option value="hall" data-i18n="z1">Основной зал</option><option value="vip" data-i18n="z2" selected>VIP-кабина на 4–8 гостей</option><option value="terrace" data-i18n="z3">Летняя терраса</option></select></div>
+      <div class="row2">
+        <div class="field"><label for="bkDate" data-i18n="b_date">Дата</label><input type="date" id="bkDate"></div>
+        <div class="field"><label for="bkTime" data-i18n="b_time">Время</label><input type="time" id="bkTime" value="19:00"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bkName" data-i18n="b_name">Имя</label><input type="text" id="bkName" data-i18n-ph="b_name_ph" placeholder="Ваше имя"></div>
+        <div class="field"><label for="bkPhone" data-i18n="b_phone">Телефон</label><input type="tel" id="bkPhone" placeholder="+7 ___ ___ __ __"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="bkSend"><span data-i18n="b_btn">Отправить бронь в WhatsApp</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbig">Bon <em>Bon</em></div>
+        <p data-i18n="slogan" style="max-width:340px;font-family:var(--serif);font-style:italic;font-size:22px">Душа Европы в столице с 2009 года</p>
+      </div>
+      <div>
+        <h4 data-i18n="f_contacts">Контакты</h4>
+        <div class="frow"><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="f_addr">г. Астана, ул. Динмухамеда Кунаева, 14/1 (ЖК «Нурсая»)</span></div>
+        <div class="frow"><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+77787883442">+7 (778) 788-34-42</a></div>
+      </div>
+      <div>
+        <h4 data-i18n="f_hours">График работы</h4>
+        <ul>
+          <li><span data-i18n="d1">Пн–Чт</span>: 08:00–23:00</li>
+          <li><span data-i18n="d2">Пт</span>: 08:00–00:00</li>
+          <li><span data-i18n="d3">Сб</span>: 09:00–00:00</li>
+          <li><span data-i18n="d4">Вс</span>: 09:00–23:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© 2009–2026 Bon Bon Astana</span><span data-i18n="f_note">Европейская кофейня-кондитерская</span></div>
+  </div>
+</footer>
+
+<!-- ================= GIFT WIDGET ================= -->
+<aside class="gift" id="gift">
+  <button class="x" id="giftX" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="gh"><div class="gi"><svg class="ico"><use href="#i-gift"/></svg></div><b data-i18n="gift_t">Комплимент от шеф-кондитера</b></div>
+  <p data-i18n="gift_p">Фирменный макарон бесплатно при заказе от 5 000 ₸</p>
+  <button class="btn btn-gold btn-block" id="giftAdd" data-i18n="gift_btn">Добавить подарок в заказ</button>
+</aside>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><h3 data-i18n="cart_t">Ваш заказ</h3><button id="closeCart" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df">
+    <div class="sw"><div><span data-i18n="disc_t">Применить вечернюю скидку -30% на десерты</span><small id="discHint"></small></div><button class="tog" id="discTog" aria-label="Discount"></button></div>
+    <select id="orderType">
+      <option value="delivery" data-i18n="o_del">Доставка по Астане</option>
+      <option value="pickup" data-i18n="o_pick">Самовывоз с Кунаева 14/1</option>
+      <option value="hall" data-i18n="o_hall">Заказ за столик № (QR-режим)</option>
+    </select>
+    <input type="text" id="orderExtra" placeholder="">
+    <div class="sum" id="sum"></div>
+    <button class="btn btn-wa btn-block" id="checkout"><span data-i18n="checkout">Оформить в WhatsApp</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const WA = '77787883442';
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+/* Если какая-то фотография не откроется, замените ID после photo- на любой другой с unsplash.com */
+const ITEMS = [
+ {id:1,cat:'coffee',img:U('photo-1572442388796-11668a67e53d'),price:1450,vol:'300 мл',tag:'hit',
+  ru:['Капучино на зерне из Триеста','Плотная молочная пена и бархатный вкус итальянской обжарки.'],
+  kz:['Триест дәнінен капучино','Тығыз сүт көбігі және итальяндық қуырудың жұмсақ дәмі.']},
+ {id:2,cat:'coffee',img:U('photo-1461023058943-07fcbe16d735'),price:1850,vol:'350 мл',tag:'new',
+  ru:['Фисташковый латте с крошкой','Эспрессо, молоко, фисташковая паста и хрустящая фисташковая крошка.'],
+  kz:['Пісте латтесі күлшемен','Эспрессо, сүт, пісте пастасы және қытырлақ пісте ұнтағы.']},
+ {id:3,cat:'coffee',img:U('photo-1509042239860-f550ce710b93'),price:1750,vol:'350 мл',tag:'hit',
+  ru:['Фирменный раф «Солёная карамель»','Сливки, ваниль, эспрессо и домашняя солёная карамель.'],
+  kz:['Фирмалық раф «Тұзды карамель»','Кілегей, ваниль, эспрессо және үйде жасалған тұзды карамель.']},
+ {id:4,cat:'coffee',img:U('photo-1544787219-7f47ccb76574'),price:2100,vol:'600 мл',tag:null,
+  ru:['Ташкентский чай с мятой и апельсином','Крупнолистовой чай, свежая мята, апельсин и мёд. Чайник на двоих.'],
+  kz:['Жалбызы мен апельсині бар ташкент шайы','Ірі жапырақты шай, жаңа жалбыз, апельсин және бал. Екі адамға арналған шәйнек.']},
+ {id:5,cat:'breakfast',img:U('photo-1482049016688-2d3e1b311543'),price:3950,vol:'280 г',tag:null,
+  ru:['Картофельные драники с сёмгой и яйцом пашот','Хрустящие драники, слабосолёная сёмга, яйцо пашот и сливочный соус.'],
+  kz:['Арпа балықты және пашот жұмыртқалы картоп драники','Қытырлақ драники, аздап тұздалған арпа балық, пашот жұмыртқа және кілегейлі тұздық.']},
+ {id:6,cat:'breakfast',img:U('photo-1567620905732-2d1ec7ab7445'),price:2650,vol:'220 г',tag:'hit',
+  ru:['Домашние сырники со сметаной и ягодами','Нежный творог, золотистая корочка, сезонные ягоды и густая сметана.'],
+  kz:['Қаймақ пен жидектері бар үй сырниктері','Нәзік сүзбе, алтындай қыртыс, маусымдық жидектер және қою қаймақ.']},
+ {id:7,cat:'hot',img:U('photo-1504754524776-8f4f37790ca0'),price:2900,vol:'260 г',tag:null,
+  ru:['Блинчики с мясом и сливочно-грибным соусом','Тонкие блинчики, сочная мясная начинка и шампиньоны в сливках.'],
+  kz:['Еті бар блинчиктер, кілегей-саңырауқұлақ тұздығымен','Жұқа блинчиктер, шырынды ет салмасы және кілегейдегі шампиньондар.']},
+ {id:8,cat:'dessert',img:U('photo-1578985545062-69928b1d9587'),price:2250,vol:'160 г',tag:'hit',
+  ru:['Классический торт «Наполеон» по рецепту 2009 года','Хрустящие коржи и заварной крем на сливочном масле. Наш первый рецепт.'],
+  kz:['2009 жылғы рецепт бойынша классикалық «Наполеон» торты','Қытырлақ қабаттар мен сары майлы заварной крем. Біздің алғашқы рецептіміз.']},
+ {id:9,cat:'dessert',img:U('photo-1488477181946-6428a0291777'),price:2500,vol:'150 г',tag:'fresh',
+  ru:['Фисташковый рулет со свежей малиной','Воздушный бисквит, фисташковый крем и кислинка малины.'],
+  kz:['Жаңа таңқурайы бар пісте рулеті','Ауалы бисквит, пісте кремі және таңқурайдың тұщыламасы.']},
+ {id:10,cat:'dessert',img:U('photo-1624353365286-3f8d62daad51'),price:2750,vol:'180 г',tag:'fresh',
+  ru:['Шоколадный фондан с шариком пломбира','Горячий шоколад внутри, холодный пломбир сверху. Готовится 12 минут.'],
+  kz:['Балмұздақ шариктелі шоколад фондан','Іші ыстық шоколад, үсті салқын балмұздақ. 12 минут дайындалады.']}
+];
+const TAGS = {
+  hit:{ru:'Хит с 2009',kz:'2009 жылдан хит',cls:'gold'},
+  fresh:{ru:'Свежая выпечка',kz:'Жаңа пісірілген',cls:'green'},
+  new:{ru:'Новинка',kz:'Жаңалық',cls:''}
+};
+const CATS = [
+ {k:'all',ru:'Все позиции',kz:'Барлық позициялар'},
+ {k:'coffee',ru:'Кофе и авторские чаи',kz:'Кофе және авторлық шай'},
+ {k:'breakfast',ru:'Завтраки весь день',kz:'Күні бойы таңғы ас'},
+ {k:'dessert',ru:'Десерты и выпечка',kz:'Десерттер мен нан-тоқаш'},
+ {k:'hot',ru:'Горячие блюда',kz:'Ыстық тағамдар'}
+];
+const FILLINGS = [
+ {k:'pist',ru:'Фисташка-малина',kz:'Пісте-таңқурай',kg:9500},
+ {k:'nap',ru:'Классический Наполеон',kz:'Классикалық Наполеон',kg:7500},
+ {k:'rv',ru:'Красный бархат',kz:'Қызыл барқыт',kg:8500},
+ {k:'choc',ru:'Три шоколада',kz:'Үш шоколад',kg:9000}
+];
+const GUESTS=[10,20,35,50];
+const SETS=[
+ {k:'basic',pp:2400,ru:'Кофе + круассаны',kz:'Кофе + круассандар'},
+ {k:'full',pp:5800,ru:'Полный фуршет с сэндвичами и десертами',kz:'Сэндвичтер мен десерттері бар толық фуршет'}
+];
+const GIFT_MIN=5000;
+
+/* ===================== I18N ===================== */
+const T = {
+ru:{nav_menu:'Меню',nav_cakes:'Торты на заказ',nav_cb:'Кофе-брейки',nav_vip:'VIP-кабины',mode_delivery:'Доставка',mode_hall:'В зале (QR)',cart:'Корзина',
+ badge:'С 2009 года в Астане • Итальянское зерно из Триеста',
+ h1:'Авторский кофе и кондитерская, <em>в которую влюбляются</em> с первого глотка',
+ sub:'15+ лет европейских традиций, свежая выпечка с 08:00 и уютные VIP-кабины в ЖК «Нурсая»',
+ cta_menu:'Открыть меню',cta_vip:'Забронировать VIP-кабину',st1:'основана',st2:'рейтинг гостей',st3:'свежая выпечка',g1s:'Обжарка',g2s:'Рейтинг',
+ menu_eb:'Меню',menu_h:'Вкус, который <em>запоминается</em>',menu_p:'Зерно из Триеста, домашние рецепты и десерты, которые мы готовим каждое утро с 2009 года.',
+ add:'+ В заказ',
+ cake_eb:'Торты на заказ',cake_h:'Соберите торт <em>вашей мечты</em>',cake_p:'Выберите начинку, вес и надпись. Шеф-кондитер приготовит торт к нужной дате и украсит вручную.',
+ cf1:'Только натуральные сливки, масло и бельгийский шоколад',cf2:'Заказ принимаем минимум за 48 часов до события',cf3:'Надпись и декор по вашему желанию',
+ c_fill:'Начинка',c_w:'Вес',c_text:'Надпись на торте',c_text_ph:'С днём рождения, Айгуль!',c_date:'Дата',c_total:'Стоимость',c_btn:'Заказать торт в WhatsApp',
+ cb_eb:'Кофе-брейки',cb_h:'Кофе-брейки <em>для вашего офиса</em>',cb_p:'Доставим и накроем стол к началу встречи: свежий кофе, чай, выпечка и десерты в красивой подаче.',
+ cbf1:'От 10 до 50+ гостей, конференции и переговоры',cbf2:'Доставка и сервировка по Астане вовремя',cbf3:'Безналичный расчёт и закрывающие документы',
+ cb_guests:'Количество гостей',cb_set:'Набор',cb_est:'Смета',cb_btn:'Запросить счёт в WhatsApp',people:'чел.',per:'за человека',
+ pr_eb:'Акция',pr_h:'Сладкие вечера <em>в Bon Bon</em>',pr_t30:'на все десерты после 18:00',pr_t40:'на все десерты после 20:00',
+ pr_before:'До начала акции',pr_to40:'До скидки -40%',pr_end:'До конца акции сегодня',hrs:'часов',min:'минут',sec:'секунд',pr_btn:'Выбрать десерты',
+ vip_cap:'VIP-кабины для особых встреч',vip_cap_p:'Приватность, мягкий свет и отдельное обслуживание — на 4–8 гостей',
+ vip_eb:'Бронирование',vip_h:'Забронируйте <em>свой стол</em>',b_zone:'Зона',z1:'Основной зал',z2:'VIP-кабина на 4–8 гостей',z3:'Летняя терраса',
+ b_date:'Дата',b_time:'Время',b_name:'Имя',b_name_ph:'Ваше имя',b_phone:'Телефон',b_btn:'Отправить бронь в WhatsApp',
+ slogan:'Душа Европы в столице с 2009 года',f_contacts:'Контакты',f_addr:'г. Астана, ул. Динмухамеда Кунаева, 14/1 (ЖК «Нурсая»)',f_hours:'График работы',
+ d1:'Пн–Чт',d2:'Пт',d3:'Сб',d4:'Вс',f_note:'Европейская кофейня-кондитерская',
+ gift_t:'Комплимент от шеф-кондитера',gift_p:'Фирменный макарон бесплатно при заказе от 5 000 ₸',gift_btn:'Добавить подарок в заказ',
+ cart_t:'Ваш заказ',empty:'Корзина пока пуста',disc_t:'Применить вечернюю скидку -30% на десерты',
+ o_del:'Доставка по Астане',o_pick:'Самовывоз с Кунаева 14/1',o_hall:'Заказ за столик № (QR-режим)',
+ ph_del:'Адрес доставки',ph_pick:'Ваше имя и телефон',ph_hall:'Номер столика',
+ checkout:'Оформить в WhatsApp',s_items:'Блюда',s_disc:'Вечерняя скидка',s_total:'Итого',gift_name:'Фирменный макарон (подарок)',
+ hint_on:'Скидка действует после 18:00',hint_off:'Скидка начнётся с 18:00; можно применить заранее при предзаказе',
+ t_gift_low:'Подарок доступен при заказе от 5 000 ₸',t_gift_ok:'Подарок добавлен в заказ',t_added:'Добавлено в заказ',t_fill:'Заполните имя и телефон',t_empty:'Корзина пуста',t_date:'Укажите дату',
+ // whatsapp
+ w_order:'Новый заказ Bon Bon',w_type:'Тип',w_addr:'Адрес',w_contact:'Контакт',w_table:'Столик',w_cake:'Торт на заказ',w_fill:'Начинка',w_wt:'Вес',w_txt:'Надпись',w_dt:'Дата',w_sum:'Стоимость',
+ w_cb:'Запрос кофе-брейка',w_gst:'Гостей',w_set:'Набор',w_book:'Бронь стола Bon Bon',w_zone:'Зона',w_time:'Время',w_nm:'Имя',w_ph:'Телефон',kg:'кг'},
+kz:{nav_menu:'Мәзір',nav_cakes:'Тапсырыс тортары',nav_cb:'Кофе-брейк',nav_vip:'VIP-кабиналар',mode_delivery:'Жеткізу',mode_hall:'Залда (QR)',cart:'Себет',
+ badge:'2009 жылдан бері Астанада • Триесттен итальяндық дән',
+ h1:'Авторлық кофе мен кондитерлік, <em>алғашқы ұрттан</em> ғашық болатын орын',
+ sub:'15+ жылдық еуропалық дәстүр, таңғы сағat 08:00-ден жаңа пісірілген тоқаш және «Нұрсая» ТК-дағы жайлы VIP-кабиналар',
+ cta_menu:'Мәзірді ашу',cta_vip:'VIP-кабинаны брондау',st1:'құрылған',st2:'қонақтар бағасы',st3:'жаңа тоқаш',g1s:'Қуыру',g2s:'Рейтинг',
+ menu_eb:'Мәзір',menu_h:'Есте қалатын <em>дәм</em>',menu_p:'Триест дәні, үйдің рецептері және 2009 жылдан бері күн сайын таңертең дайындайтын десерттеріміз.',
+ add:'+ Тапсырысқа',
+ cake_eb:'Тапсырыс тортары',cake_h:'Арманыңыздағы <em>тортты жинаңыз</em>',cake_p:'Салманы, салмақты және жазуды таңдаңыз. Бас кондитер тортты қажетті күнге дайындап, қолмен әрлейді.',
+ cf1:'Тек табиғи кілегей, сары май және бельгиялық шоколад',cf2:'Тапсырысты іс-шарадан кемінде 48 сағат бұрын қабылдаймыз',cf3:'Жазу мен безендіру — сіздің қалауыңызша',
+ c_fill:'Салма',c_w:'Салмағы',c_text:'Торттағы жазу',c_text_ph:'Туған күніңмен, Айгүл!',c_date:'Күні',c_total:'Бағасы',c_btn:'WhatsApp арқылы торт тапсырыс беру',
+ cb_eb:'Кофе-брейк',cb_h:'Кеңсеңізге <em>арналған кофе-брейк</em>',cb_p:'Кездесу басталар алдында үстелді жеткізіп, жинап береміз: жаңа кофе, шай, тоқаш және десерттер.',
+ cbf1:'10-нан 50+ қонаққа дейін, конференциялар мен келіссөздер',cbf2:'Астана бойынша уақытылы жеткізу және сервировка',cbf3:'Қолма-қол ақшасыз төлем және есеп құжаттары',
+ cb_guests:'Қонақ саны',cb_set:'Жиынтық',cb_est:'Смета',cb_btn:'WhatsApp арқылы шот сұрау',people:'адам',per:'бір адамға',
+ pr_eb:'Акция',pr_h:'Bon Bon-дағы <em>тәтті кештер</em>',pr_t30:'18:00-ден кейін барлық десертке',pr_t40:'20:00-ден кейін барлық десертке',
+ pr_before:'Акция басталуына дейін',pr_to40:'-40% жеңілдікке дейін',pr_end:'Бүгінгі акция аяқталғанша',hrs:'сағат',min:'минут',sec:'секунд',pr_btn:'Десерттерді таңдау',
+ vip_cap:'Ерекше кездесулерге арналған VIP-кабиналар',vip_cap_p:'Жекелік, жұмсақ жарық және жеке қызмет көрсету — 4–8 қонаққа',
+ vip_eb:'Брондау',vip_h:'Үстеліңізді <em>брондаңыз</em>',b_zone:'Аймақ',z1:'Негізгі зал',z2:'4–8 қонаққа арналған VIP-кабина',z3:'Жазғы терраса',
+ b_date:'Күні',b_time:'Уақыты',b_name:'Аты',b_name_ph:'Атыңыз',b_phone:'Телефон',b_btn:'Броньды WhatsApp-қа жіберу',
+ slogan:'2009 жылдан бері астанадағы Еуропа жаны',f_contacts:'Байланыс',f_addr:'Астана қ., Дінмұхамед Қонаев к-сі, 14/1 («Нұрсая» ТК)',f_hours:'Жұмыс кестесі',
+ d1:'Дс–Cб',d2:'Жм',d3:'Сб',d4:'Жс',f_note:'Еуропалық кофехана-кондитерлік',
+ gift_t:'Бас кондитерден сыйлық',gift_p:'5 000 ₸-ден тапсырыс берсеңіз, фирмалық макарон тегін',gift_btn:'Сыйлықты тапсырысқа қосу',
+ cart_t:'Сіздің тапсырысыңыз',empty:'Себет әзірге бос',disc_t:'Десерттерге кешкі -30% жеңілдікті қолдану',
+ o_del:'Астана бойынша жеткізу',o_pick:'Қонаев 14/1-ден өзі алып кету',o_hall:'№ үстелге тапсырыс (QR-режим)',
+ ph_del:'Жеткізу мекенжайы',ph_pick:'Атыңыз және телефоныңыз',ph_hall:'Үстел нөмірі',
+ checkout:'WhatsApp арқылы рәсімдеу',s_items:'Тағамдар',s_disc:'Кешкі жеңілдік',s_total:'Барлығы',gift_name:'Фирмалық макарон (сыйлық)',
+ hint_on:'Жеңілдік 18:00-ден кейін күшінде',hint_off:'Жеңілдік 18:00-ден басталады; алдын ала тапсырыста қолдануға болады',
+ t_gift_low:'Сыйлық 5 000 ₸-ден тапсырыс берсеңіз қолжетімді',t_gift_ok:'Сыйлық тапсырысқа қосылды',t_added:'Тапсырысқа қосылды',t_fill:'Аты мен телефонды толтырыңыз',t_empty:'Себет бос',t_date:'Күнін көрсетіңіз',
+ w_order:'Bon Bon жаңа тапсырыс',w_type:'Түрі',w_addr:'Мекенжай',w_contact:'Байланыс',w_table:'Үстел',w_cake:'Тапсырыс торты',w_fill:'Салма',w_wt:'Салмағы',w_txt:'Жазу',w_dt:'Күні',w_sum:'Бағасы',
+ w_cb:'Кофе-брейкке сұраныс',w_gst:'Қонақ саны',w_set:'Жиынтық',w_book:'Bon Bon үстелін брондау',w_zone:'Аймақ',w_time:'Уақыты',w_nm:'Аты',w_ph:'Телефон',kg:'кг'}
+};
+// fix typo in kz sub (latin chars)
+T.kz.sub='15+ жылдық еуропалық дәстүр, таңғы сағат 08:00-ден жаңа пісірілген тоқаш және «Нұрсая» ТК-дағы жайлы VIP-кабиналар';
+T.kz.d1='Дс–Бс';
+
+/* ===================== STATE ===================== */
+let lang='ru', mode='delivery', cat='all';
+const cart={}; let giftOn=false, discOn=false;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+'\u00A0₸';
+const t=k=>T[lang][k]||k;
+
+/* ===================== TIME / PROMO ===================== */
+function tier(){ const h=new Date().getHours(); return h>=20?40:h>=18?30:0; }
+function dessertPct(){ return tier()||30; } // для предзаказа применяем базовые 30%
+
+/* ===================== RENDER MENU ===================== */
+function renderTabs(){
+  $('#tabs').innerHTML=CATS.map(c=>`<button class="tab ${c.k===cat?'on':''}" data-cat="${c.k}">${c[lang]}</button>`).join('');
+}
+function cardHTML(it){
+  const q=cart[it.id]||0, tg=it.tag?TAGS[it.tag]:null;
+  const pct=(it.cat==='dessert'&&tier())?tier():0;
+  const priceHTML=pct?`<span class="price">${fmt(it.price*(1-pct/100))}<s>${fmt(it.price)}</s></span>`:`<span class="price">${fmt(it.price)}</span>`;
+  return `<article class="card" data-id="${it.id}">
+    <div class="ph"><img src="${it.img}" alt="${it[lang][0]}" loading="lazy" onerror="this.style.display='none'">
+      ${tg?`<span class="tag ${tg.cls}">${tg[lang]}</span>`:''}</div>
+    <div class="bd"><span class="meta">${it.vol}</span><h3>${it[lang][0]}</h3><p class="desc">${it[lang][1]}</p>
+      <div class="ft">${priceHTML}
+      ${q?`<div class="qty"><button data-dec="${it.id}" aria-label="-"><svg class="ico"><use href="#i-minus"/></svg></button><span>${q}</span><button data-inc="${it.id}" aria-label="+"><svg class="ico"><use href="#i-plus"/></svg></button></div>`
+         :`<button class="add" data-inc="${it.id}">${t('add')}</button>`}</div></div></article>`;
+}
+function renderMenu(animate){
+  const list=ITEMS.filter(i=>cat==='all'||i.cat===cat);
+  $('#menuGrid').innerHTML=list.map(cardHTML).join('');
+  bindTilt();
+  if(animate&&window.gsap) gsap.from('#menuGrid .card',{y:36,opacity:0,duration:.7,stagger:.07,ease:'power3.out',clearProps:'all'});
+}
+function updateCardQty(id){
+  const el=$(`.card[data-id="${id}"] .ft`); if(!el) return;
+  const it=ITEMS.find(i=>i.id===id), q=cart[id]||0;
+  const old=el.lastElementChild; old.outerHTML=q
+   ?`<div class="qty"><button data-dec="${id}" aria-label="-"><svg class="ico"><use href="#i-minus"/></svg></button><span>${q}</span><button data-inc="${id}" aria-label="+"><svg class="ico"><use href="#i-plus"/></svg></button></div>`
+   :`<button class="add" data-inc="${id}">${t('add')}</button>`;
+}
+
+/* ===================== 3D TILT ===================== */
+function bindTilt(){
+  if(matchMedia('(hover:none)').matches) return;
+  $$('.card').forEach(c=>{
+    c.onmousemove=e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;};
+    c.onmouseleave=()=>{c.style.transform='';};
+  });
+}
+
+/* ===================== CART ===================== */
+function addItem(id,d){ cart[id]=Math.max(0,(cart[id]||0)+d); if(!cart[id]) delete cart[id]; refresh(id); }
+function calc(){
+  let items=0, dess=0;
+  for(const id in cart){const it=ITEMS.find(i=>i.id==id); const s=it.price*cart[id]; items+=s; if(it.cat==='dessert') dess+=s;}
+  const disc=discOn?Math.round(dess*dessertPct()/100):0;
+  return {items,dess,disc,total:items-disc};
+}
+function refresh(id){
+  if(id) updateCardQty(id);
+  const c=calc(), n=Object.values(cart).reduce((a,b)=>a+b,0)+(giftOn?1:0);
+  $('#headSum').textContent=fmt(c.total);
+  const cnt=$('#headCnt'); cnt.dataset.n=n; cnt.textContent=n||'';
+  renderCart();
+}
+function renderCart(){
+  const body=$('#cartBody'); const ids=Object.keys(cart);
+  if(!ids.length&&!giftOn){ body.innerHTML=`<div class="empty">${t('empty')}</div>`; }
+  else{
+    body.innerHTML=ids.map(id=>{const it=ITEMS.find(i=>i.id==id);return `<div class="li"><img src="${it.img}" alt="" onerror="this.style.display='none'"><div class="t"><b>${it[lang][0]}</b><span>${fmt(it.price)} × ${cart[id]}</span></div>
+      <div class="qty"><button data-dec="${id}"><svg class="ico"><use href="#i-minus"/></svg></button><span>${cart[id]}</span><button data-inc="${id}"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>`}).join('')
+     +(giftOn?`<div class="li"><div class="ig"><svg class="ico"><use href="#i-gift"/></svg></div><div class="t"><b>${t('gift_name')}</b><span>0 ₸</span></div><button data-rmgift style="opacity:.5"><svg class="ico"><use href="#i-x"/></svg></button></div>`:'');
+  }
+  const c=calc();
+  $('#sum').innerHTML=`<div><span>${t('s_items')}</span><span>${fmt(c.items)}</span></div>`
+    +(discOn&&c.disc?`<div class="g"><span>${t('s_disc')}</span><span>−${fmt(c.disc)}</span></div>`:'')
+    +`<div class="big"><span>${t('s_total')}</span><span>${fmt(c.total)}</span></div>`;
+  $('#discHint').textContent=tier()?t('hint_on'):t('hint_off');
+  $('#discTog').classList.toggle('on',discOn);
+}
+function openCart(){ $('#drawer').classList.add('on'); $('#veil').classList.add('on'); renderCart(); }
+function closeCart(){ $('#drawer').classList.remove('on'); $('#veil').classList.remove('on'); }
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2400); }
+function wa(text){ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,'_blank'); }
+
+function orderTypeUI(){
+  const v=$('#orderType').value, ex=$('#orderExtra');
+  ex.placeholder=v==='delivery'?t('ph_del'):v==='pickup'?t('ph_pick'):t('ph_hall');
+}
+function setMode(m){
+  mode=m;
+  $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  $('#orderType').value=m==='hall'?'hall':'delivery'; orderTypeUI();
+  toast(m==='hall'?t('o_hall'):t('o_del'));
+}
+
+$('#checkout').onclick=()=>{
+  const ids=Object.keys(cart); if(!ids.length&&!giftOn){toast(t('t_empty'));return;}
+  const c=calc(), ot=$('#orderType').value, ex=$('#orderExtra').value.trim();
+  let L=[`*${t('w_order')}* ✦`,'━━━━━━━━━━━━━━'];
+  ids.forEach((id,i)=>{const it=ITEMS.find(x=>x.id==id);L.push(`${i+1}. ${it[lang][0]} — ${cart[id]} × ${fmt(it.price)} = ${fmt(it.price*cart[id])}`);});
+  if(giftOn) L.push(`${ids.length+1}. ${t('gift_name')} — 0 ₸`);
+  L.push('━━━━━━━━━━━━━━',`${t('s_items')}: ${fmt(c.items)}`);
+  if(discOn&&c.disc) L.push(`${t('s_disc')} -${dessertPct()}%: −${fmt(c.disc)}`);
+  L.push(`*${t('s_total')}: ${fmt(c.total)}*`,'',`${t('w_type')}: ${t(ot==='delivery'?'o_del':ot==='pickup'?'o_pick':'o_hall')}`);
+  if(ex) L.push(`${ot==='delivery'?t('w_addr'):ot==='pickup'?t('w_contact'):t('w_table')}: ${ex}`);
+  wa(L.join('\n'));
+};
+
+/* ===================== CAKE BUILDER ===================== */
+let cFill=0,cW=1;
+function renderCake(){
+  $('#fillChips').innerHTML=FILLINGS.map((f,i)=>`<button class="chip ${i===cFill?'on':''}" data-f="${i}">${f[lang]}</button>`).join('');
+  $('#wChips').innerHTML=[1,2,3].map(w=>`<button class="chip ${w===cW?'on':''}" data-w="${w}">${w} ${t('kg')}</button>`).join('');
+  $('#cakePrice').textContent=fmt(FILLINGS[cFill].kg*cW);
+}
+$('#cakeWa').onclick=()=>{
+  const d=$('#cakeDate').value; if(!d){toast(t('t_date'));$('#cakeDate').focus();return;}
+  wa([`*${t('w_cake')}* ✦`,'━━━━━━━━━━━━━━',`${t('w_fill')}: ${FILLINGS[cFill][lang]}`,`${t('w_wt')}: ${cW} ${t('kg')}`,
+   `${t('w_txt')}: ${$('#cakeText').value.trim()||'—'}`,`${t('w_dt')}: ${d}`,`*${t('w_sum')}: ${fmt(FILLINGS[cFill].kg*cW)}*`].join('\n'));
+};
+
+/* ===================== COFFEE BREAK ===================== */
+let cbG=1,cbS=0;
+function renderCB(){
+  $('#gChips').innerHTML=GUESTS.map((g,i)=>`<button class="chip ${i===cbG?'on':''}" data-g="${i}">${g} ${t('people')}</button>`).join('');
+  $('#sChips').innerHTML=SETS.map((s,i)=>`<button class="chip ${i===cbS?'on':''}" data-s="${i}">${s[lang]}</button>`).join('');
+  $('#cbPrice').textContent=fmt(GUESTS[cbG]*SETS[cbS].pp);
+  $('#cbNote').textContent=`${fmt(SETS[cbS].pp)} ${t('per')}`;
+}
+$('#cbWa').onclick=()=>wa([`*${t('w_cb')}* ✦`,'━━━━━━━━━━━━━━',`${t('w_gst')}: ${GUESTS[cbG]}`,`${t('w_set')}: ${SETS[cbS][lang]}`,`*${t('w_sum')}: ${fmt(GUESTS[cbG]*SETS[cbS].pp)}*`].join('\n'));
+
+/* ===================== BOOKING ===================== */
+$('#bkSend').onclick=()=>{
+  const n=$('#bkName').value.trim(), p=$('#bkPhone').value.trim(), d=$('#bkDate').value;
+  if(!n||!p){toast(t('t_fill'));return;} if(!d){toast(t('t_date'));return;}
+  const z=$('#bkZone'); 
+  wa([`*${t('w_book')}* ✦`,'━━━━━━━━━━━━━━',`${t('w_zone')}: ${z.options[z.selectedIndex].textContent}`,`${t('w_dt')}: ${d}`,`${t('w_time')}: ${$('#bkTime').value}`,`${t('w_nm')}: ${n}`,`${t('w_ph')}: ${p}`].join('\n'));
+};
+
+/* ===================== TIMER ===================== */
+function tick(){
+  const now=new Date(), h=now.getHours(); let target=new Date(now), lbl;
+  if(h<18){target.setHours(18,0,0,0);lbl='pr_before';}
+  else if(h<20){target.setHours(20,0,0,0);lbl='pr_to40';}
+  else{target.setHours(24,0,0,0);lbl='pr_end';}
+  const s=Math.max(0,Math.floor((target-now)/1000));
+  $('#tH').textContent=String(Math.floor(s/3600)).padStart(2,'0');
+  $('#tM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');
+  $('#tS').textContent=String(s%60).padStart(2,'0');
+  $('#timerLbl').textContent=t(lbl);
+  const tr=tier(); $('#t30').classList.toggle('active',tr===30); $('#t40').classList.toggle('active',tr===40);
+  if(tick.last!==tr){tick.last=tr; if(typeof renderMenu==='function'&&tick.ready) renderMenu(false);}
+}
+
+/* ===================== LANGUAGE ===================== */
+function applyLang(l){
+  lang=l; document.documentElement.lang=l==='kz'?'kk':'ru';
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  $$('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n); if(v) e.textContent=v;});
+  $$('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
+  $$('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.dataset.i18nPh);});
+  renderTabs(); renderMenu(false); renderCake(); renderCB(); renderCart(); orderTypeUI(); tick();
+  try{localStorage.setItem('bb_lang',l)}catch(e){}
+}
+
+/* ===================== EVENTS ===================== */
+document.addEventListener('click',e=>{
+  const g=e.target.closest.bind(e.target);
+  let el;
+  if(el=g('[data-inc]')) {addItem(+el.dataset.inc,1);}
+  else if(el=g('[data-dec]')) {addItem(+el.dataset.dec,-1);}
+  else if(el=g('[data-cat]')) {cat=el.dataset.cat;renderTabs();renderMenu(true);}
+  else if(el=g('[data-tabjump]')) {cat=el.dataset.tabjump;renderTabs();renderMenu(true);}
+  else if(el=g('[data-lang]')) {applyLang(el.dataset.lang);}
+  else if(el=g('[data-mode]')) {setMode(el.dataset.mode);}
+  else if(el=g('[data-f]')) {cFill=+el.dataset.f;renderCake();}
+  else if(el=g('[data-w]')) {cW=+el.dataset.w;renderCake();}
+  else if(el=g('[data-g]')) {cbG=+el.dataset.g;renderCB();}
+  else if(el=g('[data-s]')) {cbS=+el.dataset.s;renderCB();}
+  else if(g('[data-rmgift]')) {giftOn=false;refresh();}
+  if(g('#mnav a')) $('#mnav').classList.remove('on');
+});
+$('#openCart').onclick=openCart; $('#closeCart').onclick=closeCart; $('#veil').onclick=closeCart;
+$('#burger').onclick=()=>$('#mnav').classList.toggle('on');
+$('#discTog').onclick=()=>{discOn=!discOn;refresh();};
+$('#orderType').onchange=orderTypeUI;
+$('#giftX').onclick=()=>$('#gift').classList.add('hide');
+$('#giftAdd').onclick=()=>{
+  const c=calc();
+  if(c.total<GIFT_MIN){toast(t('t_gift_low'));return;}
+  giftOn=true; refresh(); toast(t('t_gift_ok'));
+};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+
+/* header glass */
+const hdr=$('#hdr'); const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>30); addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* ===================== INIT ===================== */
+(function init(){
+  const tomorrow=new Date(Date.now()+864e5).toISOString().slice(0,10);
+  ['cakeDate','bkDate'].forEach(i=>{const e=$('#'+i); e.min=new Date().toISOString().slice(0,10); e.value=tomorrow;});
+  let saved='ru'; try{saved=localStorage.getItem('bb_lang')||'ru'}catch(e){}
+  applyLang(saved); tick.ready=true; refresh();
+  setInterval(tick,1000);
+
+  /* GSAP animations */
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-a',{y:50,opacity:0,duration:1,stagger:.12,ease:'power3.out',delay:.15});
+    $$('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+  } else { document.body.classList.add('no-gsap'); }
+
+  /* 3D tilt for hero photo */
+  const fr=$('#showcase .frame');
+  if(fr&&!matchMedia('(hover:none)').matches){
+    const sc=$('#showcase');
+    sc.addEventListener('mousemove',e=>{const r=sc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      fr.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.015)`;});
+    sc.addEventListener('mouseleave',()=>{fr.style.transform='';});
+  }
+
+  /* mouse parallax for glass cards */
+  const stage=$('#stage');
+  if(stage&&!matchMedia('(hover:none)').matches){
+    const gl=$$('.glass');
+    document.querySelector('.hero').addEventListener('mousemove',e=>{
+      const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+      gl.forEach(g=>{const d=+g.dataset.depth;
+        if(window.gsap) gsap.to(g,{x:x*d*2,y:y*d*2,rotateY:x*d*.5,rotateX:-y*d*.5,duration:.8,ease:'power2.out',overwrite:'auto'});
+        else g.style.transform=`translate(${x*d*2}px,${y*d*2}px)`;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
